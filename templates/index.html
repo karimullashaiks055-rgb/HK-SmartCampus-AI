@@ -4,48 +4,207 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
     <title>HK SmartCampus AI</title>
+
     <link rel="stylesheet" href="/static/style.css">
 </head>
+
 <body>
 
-    <header>
-        <h1>🎓 HK SmartCampus AI</h1>
-        <p>Your Intelligent College Enquiry Assistant</p>
-    </header>
+    <div class="app-wrapper">
 
-    <main class="chat-container">
-        <div class="chat-heading">
-            <h2>College Enquiry Chatbot</h2>
-            <p>Ask me anything about our college!</p>
-        </div>
+        <!-- Header -->
+        <header class="main-header">
+            <div class="brand">
+                <div class="brand-icon">🎓</div>
 
-        <div id="chat-box" class="chat-box">
-            <div class="bot-message">
-                Hello! Welcome to HK SmartCampus AI.
-                How can I help you today?
+                <div>
+                    <h1>HK SmartCampus AI</h1>
+                    <p>Intelligent College Assistant</p>
+                </div>
             </div>
-        </div>
 
-        <div class="input-area">
-            <input
-                type="text"
-                id="user-input"
-                placeholder="Type your question here..."
-                onkeydown="if(event.key==='Enter') sendMessage()"
-            >
-            <button onclick="sendMessage()">Send</button>
-        </div>
+            <div class="header-status">
+                <span class="status-dot"></span>
+                AI Assistant
+            </div>
+        </header>
 
-        <a href="/admin" class="admin-link">
-            Admin Dashboard
-        </a>
-    </main>
 
-    <footer>
-        <p>© 2026 HK SmartCampus AI | Powered by AI</p>
-    </footer>
+        <!-- Main Chat Section -->
+        <main class="chat-container">
+
+            <section class="welcome-section">
+
+                <div class="welcome-icon">🤖</div>
+
+                <h2>Welcome to SmartCampus AI!</h2>
+
+                <p>
+                    Your smart college enquiry assistant.
+                    Ask questions about courses, admissions,
+                    placements, fees and college facilities.
+                </p>
+
+            </section>
+
+
+            <!-- Suggested Questions -->
+            <section class="suggestion-section">
+
+                <h3>Quick Questions</h3>
+
+                <div class="suggestion-buttons">
+
+                    <button onclick="askQuestion('What courses are available?')">
+                        📚 Courses
+                    </button>
+
+                    <button onclick="askQuestion('How can I apply for admission?')">
+                        📝 Admissions
+                    </button>
+
+                    <button onclick="askQuestion('Does the college provide placements?')">
+                        💼 Placements
+                    </button>
+
+                    <button onclick="askQuestion('What is the college fee structure?')">
+                        💰 Fees
+                    </button>
+
+                    <button onclick="askQuestion('Does the college provide hostel facilities?')">
+                        🏠 Hostel
+                    </button>
+
+                    <button onclick="askQuestion('What is the college location?')">
+                        📍 Location
+                    </button>
+
+                </div>
+
+            </section>
+
+
+            <!-- Chat Area -->
+            <section class="chat-section">
+
+<section class="suggestion-section">
+    <h3>Frequently Asked Questions</h3>
+
+    <div class="suggestion-buttons">
+        <button onclick="askQuestion('What courses are available?')">
+            Available Courses
+        </button>
+
+        <button onclick="askQuestion('How can I apply for admission?')">
+            Admission Process
+        </button>
+
+        <button onclick="askQuestion('Does the college provide placements?')">
+            Placements
+        </button>
+
+        <button onclick="askQuestion('Does the college provide hostel facilities?')">
+            Hostel Facilities
+        </button>
+
+        <button onclick="askQuestion('What is the college location?')">
+            College Location
+        </button>
+
+        <button onclick="askQuestion('What is the college contact number?')">
+            Contact Details
+        </button>
+    </div>
+</section>
+
+
+                <div class="chat-heading">
+                    <div>
+                        <h3>College Enquiry Chat</h3>
+                        <p>Ask me anything about your college.</p>
+                    </div>
+
+                    <span class="chat-label">ONLINE</span>
+                </div>
+
+
+                <div id="chat-box" class="chat-box">
+
+                    <div class="bot-message">
+                        <div class="message-avatar">🤖</div>
+
+                        <div class="message-content">
+                            <strong>SmartCampus AI</strong>
+
+                            <p>
+                                Hello! Welcome to HK SmartCampus AI.
+                                How can I help you today?
+                            </p>
+                        </div>
+                    </div>
+
+                </div>
+
+
+                <!-- Input Area -->
+                <div class="input-area">
+
+                    <input
+                        type="text"
+                        id="user-input"
+                        placeholder="Ask your college question..."
+                        autocomplete="off"
+                        aria-label="Type your question"
+                        onkeydown="if(event.key==='Enter') sendMessage()"
+                    >
+
+                    <button
+                        id="send-button"
+                        onclick="sendMessage()"
+                        aria-label="Send message"
+                    >
+                        Send ➤
+                    </button>
+
+                </div>
+
+                <p class="input-note">
+                    SmartCampus AI can make mistakes.
+                    Please verify important information with the college.
+                </p>
+
+            </section>
+
+        </main>
+
+
+        <!-- Footer -->
+        <footer class="main-footer">
+
+            <p>
+                © 2026 HK SmartCampus AI
+                <span>|</span>
+                Powered by Artificial Intelligence
+            </p>
+
+            <a href="/admin">Admin Dashboard</a>
+
+        </footer>
+
+    </div>
+
+
+    <script>
+        function askQuestion(question) {
+            const input = document.getElementById("user-input");
+            input.value = question;
+            sendMessage();
+        }
+    </script>
 
     <script src="/static/script.js"></script>
+
 </body>
 </html>

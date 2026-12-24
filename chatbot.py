@@ -125,6 +125,8 @@ YOUR ANSWER:
             return response.text.strip()
 
         return get_fallback_answer(user_question, faqs)
-
-    except Exception:
-        return get_fallback_answer(user_question, faqs)
+except Exception as e:
+    print("GEMINI ERROR:", e)
+    return get_fallback_answer(user_question, faqs)
+    
+   

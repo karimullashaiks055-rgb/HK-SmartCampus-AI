@@ -114,7 +114,6 @@ STUDENT QUESTION:
 
 YOUR ANSWER:
 """
-
     try:
         response = client.models.generate_content(
             model=MODEL,
@@ -125,8 +124,7 @@ YOUR ANSWER:
             return response.text.strip()
 
         return get_fallback_answer(user_question, faqs)
-except Exception as e:
-    print("GEMINI ERROR:", e)
-    return get_fallback_answer(user_question, faqs)
-    
-   
+
+    except Exception as e:
+        print("GEMINI ERROR:", e)
+        return get_fallback_answer(user_question, faqs)

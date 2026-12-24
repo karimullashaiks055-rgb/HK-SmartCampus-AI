@@ -1,0 +1,63 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HK SmartCampus AI - Admin</title>
+    <link rel="stylesheet" href="/static/style.css">
+    <style>
+        .admin-container {
+            background: white;
+            color: #1e293b;
+            max-width: 850px;
+            width: 90%;
+            margin: 30px auto;
+            padding: 25px;
+            border-radius: 15px;
+        }
+
+        .faq-item {
+            background: #f1f5f9;
+            padding: 15px;
+            margin: 12px 0;
+            border-radius: 8px;
+        }
+
+        .faq-item h3 {
+            color: #1d4ed8;
+            margin-bottom: 8px;
+        }
+
+        .back-link {
+            display: inline-block;
+            margin-top: 20px;
+            color: #2563eb;
+            text-decoration: none;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>🎓 HK SmartCampus AI</h1>
+        <p>Administrator Dashboard</p>
+    </header>
+
+    <main class="admin-container">
+        <h2>College FAQ Management</h2>
+        <p>Questions and answers currently stored in your database.</p>
+
+        {% for faq in faqs %}
+        <div class="faq-item">
+            <h3>{{ faq[1] }}</h3>
+            <p>{{ faq[2] }}</p>
+            <small>Category: {{ faq[3] }}</small>
+        </div>
+        {% endfor %}
+
+        <a href="/" class="back-link">← Back to Chatbot</a>
+    </main>
+
+</body>
+</html>
